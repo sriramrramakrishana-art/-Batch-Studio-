@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batch Studio — Free Unlimited Browser Photo Studio</title>
+  <style>
+    :root {
+      --bg: #0d1017;
+      --surface: #141923;
+      --surface-2: #1b2230;
+      --border: #2a3447;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --cyan-dim: rgba(34, 211, 238, 0.14);
+      --amber: #fb923c;
+      --green: #34d399;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #162235 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(13, 16, 23, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), #0891b2);
+      display: grid;
+      place-items: center;
+      color: #081018;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .dropzone {
+      border: 1.5px dashed rgba(34, 211, 238, 0.5);
+      background: rgba(34, 211, 238, 0.05);
+      border-radius: var(--radius);
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone.dragover {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.14);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.08s, border-color 0.15s, background 0.15s;
+    }
+    button:hover:not(:disabled) { border-color: var(--cyan); }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary {
+      background: var(--cyan);
+      color: #081018;
+      border-color: var(--cyan);
+    }
+    button.amber {
+      background: rgba(251, 146, 60, 0.16);
+      color: var(--amber);
+      border-color: rgba(251, 146, 60, 0.45);
+    }
+
+    .field { margin-top: 14px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field label span.val {
+      color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .swatch {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+      background: var(--surface-2);
+    }
+    .swatch.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 0 1px var(--cyan) inset;
+    }
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      margin: 0 auto 5px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .checker {
+      background-image:
+        linear-gradient(45deg, #283040 25%, transparent 25%),
+        linear-gradient(-45deg, #283040 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #283040 75%),
+        linear-gradient(-45deg, transparent 75%, #283040 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-color: #1a202c;
+    }
+
+    .compare-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 480px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      user-select: none;
+      touch-action: none;
+    }
+    .compare-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .compare-before {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .compare-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--cyan);
+      pointer-events: none;
+    }
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--cyan);
+      color: #081018;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+    .badge-tag {
+      position: absolute;
+      top: 10px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .badge-before { left: 10px; background: rgba(0,0,0,0.7); color: #fff; }
+    .badge-after { right: 10px; background: rgba(34,211,238,0.9); color: #081018; }
+
+    .queue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .queue-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .queue-item.active { border-color: var(--cyan); }
+    .queue-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .queue-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+    }
+    .queue-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    .status {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .progress-bar {
+      height: 6px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      overflow: hidden;
+      margin-top: 10px;
+      display: none;
+    }
+    .progress-bar > div {
+      height: 100%;
+      width: 0%;
+      background: var(--cyan);
+      transition: width 0.15s;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <h1>Batch Studio Web</h1>
+          <div class="muted" style="font-size:11px;">100% Free Client-Side Engine • Zero Server Uploads</div>
+        </div>
+      </div>
+      <div class="pill">UNLIMITED BATCH • PNG / JPEG / ZIP</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Import Photos</h2>
+      <div id="dropzone" class="dropzone">
+        <div style="font-weight:600;margin-bottom:4px;">Drop photos here or click to browse</div>
+        <div class="muted">Supports unlimited PNG, JPG, WebP processed locally in browser memory</div>
+        <input id="fileInput" type="file" accept="image/*" multiple hidden />
+      </div>
+      <div class="btn-row">
+        <button id="loadSamplesBtn" class="amber" type="button">Load 3 Sample Products</button>
+        <button id="clearBtn" type="button">Clear Queue</button>
+      </div>
+
+      <div class="field">
+        <label>Operation Mode</label>
+        <select id="operationSelect">
+          <option value="cutout">Remove Background (On-Device Cutout)</option>
+          <option value="enhance">Studio Enhance &amp; Frame</option>
+          <option value="resize">Bulk Resize &amp; Aspect Frame</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Studio Backdrop</label>
+        <div class="swatches" id="backdropSwatches"></div>
+      </div>
+
+      <div class="field">
+        <label>Aspect Ratio</label>
+        <select id="aspectSelect">
+          <option value="1:1">1:1 Square (1024×1024)</option>
+          <option value="3:4">3:4 Catalog (960×1280)</option>
+          <option value="9:16">9:16 Story (1080×1920)</option>
+          <option value="16:9">16:9 Banner (1920×1080)</option>
+          <option value="orig">Original Aspect Ratio</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Subject Margin <span class="val" id="marginVal">10%</span></label>
+        <input id="marginRange" type="range" min="0" max="24" value="10" />
+      </div>
+
+      <div class="field">
+        <label>Contrast <span class="val" id="contrastVal">106%</span></label>
+        <input id="contrastRange" type="range" min="75" max="145" value="106" />
+      </div>
+
+      <div class="field">
+        <label>Vibrance <span class="val" id="satVal">106%</span></label>
+        <input id="satRange" type="range" min="50" max="150" value="106" />
+      </div>
+
+      <div class="field">
+        <label>Filename Prefix &amp; Format</label>
+        <div style="display:grid;grid-template-columns:1fr 100px;gap:8px;">
+          <input id="prefixInput" type="text" value="studio_batch" />
+          <select id="formatSelect">
+            <option value="image/png">PNG</option>
+            <option value="image/jpeg">JPEG</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:16px;">
+        <button id="processBtn" class="primary" style="flex:1;" disabled>Process Batch (0)</button>
+      </div>
+      <div class="progress-bar" id="progressBar"><div id="progressFill"></div></div>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:20px;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <h2 style="margin:0;">2. Before / After Studio Preview</h2>
+          <div class="btn-row" style="margin:0;">
+            <button id="downloadSingleBtn" type="button" disabled>Download Selected</button>
+            <button id="downloadZipBtn" class="primary" type="button" disabled>Download All (.zip)</button>
+          </div>
+        </div>
+
+        <div id="compareEmpty" class="muted" style="padding:48px 16px;text-align:center;border:1px solid var(--border);border-radius:12px;">
+          Drop photos or click <strong>Load 3 Sample Products</strong>, then run <strong>Process Batch</strong> to inspect cutouts and export as PNG, JPEG, or ZIP.
+        </div>
+
+        <div id="compareBox" class="compare-box checker" style="display:none;">
+          <img id="afterImg" alt="Processed photo" />
+          <div id="beforeWrap" class="compare-before">
+            <img id="beforeImg" alt="Original photo" />
+          </div>
+          <div id="compareLine" class="compare-line" style="left:50%;"></div>
+          <div id="compareKnob" class="compare-knob" style="left:50%;">⇄</div>
+          <span class="badge-tag badge-before">BEFORE</span>
+          <span class="badge-tag badge-after">AFTER</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="margin:0;">Batch Queue</h2>
+          <span class="muted" id="queueCount">0 photos</span>
+        </div>
+        <div id="queueGrid" class="queue-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const BACKDROPS = [
+      { id: "transparent", label: "Transparent", c1: "#283040", c2: "#1a202c", transparent: true },
+      { id: "white", label: "White", c1: "#ffffff", c2: "#f3f4f6" },
+      { id: "cream", label: "Cream", c1: "#f7f1e8", c2: "#eadbc8" },
+      { id: "obsidian", label: "Obsidian", c1: "#111827", c2: "#090d16" },
+      { id: "sage", label: "Sage", c1: "#d9e8dc", c2: "#b8d4be" },
+      { id: "coral", label: "Coral", c1: "#ffe4d6", c2: "#fbcfe8" },
+      { id: "marble", label: "Marble", c1: "#e2e8f0", c2: "#94a3b8" },
+      { id: "oak", label: "Warm Oak", c1: "#d6b48c", c2: "#8c6239" }
+    ];
+
+    let selectedBackdrop = BACKDROPS[1];
+    let queue = [];
+    let selectedId = null;
+    let splitPct = 50;
+
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const loadSamplesBtn = document.getElementById("loadSamplesBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const operationSelect = document.getElementById("operationSelect");
+    const aspectSelect = document.getElementById("aspectSelect");
+    const marginRange = document.getElementById("marginRange");
+    const contrastRange = document.getElementById("contrastRange");
+    const satRange = document.getElementById("satRange");
+    const prefixInput = document.getElementById("prefixInput");
+    const formatSelect = document.getElementById("formatSelect");
+    const processBtn = document.getElementById("processBtn");
+    const progressBar = document.getElementById("progressBar");
+    const progressFill = document.getElementById("progressFill");
+    const queueGrid = document.getElementById("queueGrid");
+    const queueCount = document.getElementById("queueCount");
+    const compareEmpty = document.getElementById("compareEmpty");
+    const compareBox = document.getElementById("compareBox");
+    const beforeImg = document.getElementById("beforeImg");
+    const afterImg = document.getElementById("afterImg");
+    const beforeWrap = document.getElementById("beforeWrap");
+    const compareLine = document.getElementById("compareLine");
+    const compareKnob = document.getElementById("compareKnob");
+    const downloadSingleBtn = document.getElementById("downloadSingleBtn");
+    const downloadZipBtn = document.getElementById("downloadZipBtn");
+
+    function renderSwatches() {
+      const container = document.getElementById("backdropSwatches");
+      container.innerHTML = "";
+      BACKDROPS.forEach((b) => {
+        const el = document.createElement("div");
+        el.className = "swatch" + (b.id === selectedBackdrop.id ? " active" : "");
+        const dotStyle = b.transparent
+          ? "background-image: linear-gradient(45deg,#334155 25%,transparent 25%),linear-gradient(-45deg,#334155 25%,transparent 25%);background-size:8px 8px;"
+          : `background: linear-gradient(135deg, ${b.c1}, ${b.c2});`;
+        el.innerHTML = `<div class="swatch-dot" style="${dotStyle}"></div><div>${b.label}</div>`;
+        el.onclick = () => { selectedBackdrop = b; renderSwatches(); };
+        container.appendChild(el);
+      });
+    }
+    renderSwatches();
+
+    marginRange.oninput = () => document.getElementById("marginVal").textContent = marginRange.value + "%";
+    contrastRange.oninput = () => document.getElementById("contrastVal").textContent = contrastRange.value + "%";
+    satRange.oninput = () => document.getElementById("satVal").textContent = satRange.value + "%";
+
+    dropzone.onclick = () => fileInput.click();
+    dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add("dragover"); };
+    dropzone.ondragleave = () => dropzone.classList.remove("dragover");
+    dropzone.ondrop = (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      addFiles(Array.from(e.dataTransfer.files));
+    };
+    fileInput.onchange = () => {
+      addFiles(Array.from(fileInput.files));
+      fileInput.value = "";
+    };
+
+    function addFiles(files) {
+      files.filter(f => f.type.startsWith("image/")).forEach(file => {
+        const url = URL.createObjectURL(file);
+        queue.push({ id: crypto.randomUUID(), name: file.name, origUrl: url, outBlob: null, outUrl: null, status: "Queued" });
+      });
+      if (!selectedId && queue.length) selectedId = queue[0].id;
+      renderQueue();
+    }
+
+    loadSamplesBtn.onclick = () => {
+      const samples = [
+        { name: "studio_sneaker.png", bg1: "#57412d", bg2: "#2e2116", fg: "#22d3ee", accent: "#ffffff", shape: "sneaker" },
+        { name: "serum_bottle.png", bg1: "#425244", bg2: "#243025", fg: "#b45309", accent: "#111827", shape: "bottle" },
+        { name: "minimal_watch.png", bg1: "#645a4f", bg2: "#3b342d", fg: "#94a3b8", accent: "#1e3a8a", shape: "watch" }
+      ];
+      samples.forEach(s => {
+        const c = document.createElement("canvas");
+        c.width = 640; c.height = 640;
+        const ctx = c.getContext("2d");
+        const g = ctx.createLinearGradient(0, 0, 640, 640);
+        g.addColorStop(0, s.bg1); g.addColorStop(1, s.bg2);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 640, 640);
+        ctx.fillStyle = "rgba(255,255,255,0.08)";
+        ctx.fillRect(0, 410, 640, 230);
+        ctx.save();
+        ctx.translate(320, 320);
+        if (s.shape === "bottle") {
+          ctx.fillStyle = s.fg; ctx.beginPath(); ctx.roundRect(-75, -90, 150, 240, 24); ctx.fill();
+          ctx.fillStyle = s.accent; ctx.fillRect(-36, -155, 72, 70);
+          ctx.beginPath(); ctx.arc(0, -165, 24, 0, Math.PI * 2); ctx.fill();
+        } else if (s.shape === "watch") {
+          ctx.fillStyle = s.fg; ctx.fillRect(-45, -210, 90, 420);
+          ctx.beginPath(); ctx.arc(0, 0, 115, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = s.accent; ctx.beginPath(); ctx.arc(0, 0, 92, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#fff"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,-58); ctx.moveTo(0,0); ctx.lineTo(44,24); ctx.stroke();
+        } else {
+          ctx.fillStyle = s.accent; ctx.beginPath(); ctx.roundRect(-170, 20, 340, 75, 24); ctx.fill();
+          ctx.fillStyle = s.fg; ctx.beginPath(); ctx.roundRect(-140, -70, 250, 110, 36); ctx.fill();
+          ctx.fillStyle = "#fff"; ctx.fillRect(-60, -40, 90, 16);
+        }
+        ctx.restore();
+        const url = c.toDataURL("image/png");
+        queue.push({ id: crypto.randomUUID(), name: s.name, origUrl: url, outBlob: null, outUrl: null, status: "Queued" });
+      });
+      if (!selectedId && queue.length) selectedId = queue[0].id;
+      renderQueue();
+    };
+
+    clearBtn.onclick = () => {
+      queue = [];
+      selectedId = null;
+      renderQueue();
+      renderCompare();
+    };
+
+    function renderQueue() {
+      queueGrid.innerHTML = "";
+      queueCount.textContent = `${queue.length} photo${queue.length === 1 ? "" : "s"}`;
+      processBtn.disabled = queue.length === 0;
+      processBtn.textContent = `Process Batch (${queue.length})`;
+      const readyCount = queue.filter(i => i.outBlob).length;
+      downloadZipBtn.disabled = readyCount === 0;
+      downloadSingleBtn.disabled = !queue.find(i => i.id === selectedId && i.outBlob);
+
+      queue.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "queue-item" + (item.id === selectedId ? " active" : "");
+        card.innerHTML = `
+          <img class="queue-thumb checker" src="${item.outUrl || item.origUrl}" alt="" />
+          <div class="queue-meta">
+            <span class="queue-name">${item.name}</span>
+            <span class="status">${item.status}</span>
+          </div>`;
+        card.onclick = () => { selectedId = item.id; renderQueue(); renderCompare(); };
+        queueGrid.appendChild(card);
+      });
+    }
+
+    function updateCompareSplit(pct) {
+      splitPct = Math.max(5, Math.min(95, pct));
+      beforeWrap.style.clipPath = `inset(0 ${100 - splitPct}% 0 0)`;
+      compareLine.style.left = splitPct + "%";
+      compareKnob.style.left = splitPct + "%";
+    }
+    compareBox.onpointerdown = (e) => {
+      const move = (ev) => {
+        const rect = compareBox.getBoundingClientRect();
+        updateCompareSplit(((ev.clientX - rect.left) / rect.width) * 100);
+      };
+      move(e);
+      window.onpointermove = move;
+      window.onpointerup = () => { window.onpointermove = null; window.onpointerup = null; };
+    };
+
+    function renderCompare() {
+      const item = queue.find(i => i.id === selectedId);
+      if (!item || !item.outUrl) {
+        compareEmpty.style.display = "block";
+        compareBox.style.display = "none";
+        downloadSingleBtn.disabled = true;
+        return;
+      }
+      compareEmpty.style.display = "none";
+      compareBox.style.display = "block";
+      beforeImg.src = item.origUrl;
+      afterImg.src = item.outUrl;
+      updateCompareSplit(splitPct);
+      downloadSingleBtn.disabled = false;
+    }
+
+    function loadImage(src) {
+      return new Promise((res, rej) => {
+        const img = new Image();
+        img.onload = () => res(img);
+        img.onerror = rej;
+        img.src = src;
+      });
+    }
+
+    function extractForegroundCanvas(img) {
+      const w = img.naturalWidth, h = img.naturalHeight;
+      const scale = Math.min(1, 220 / Math.max(w, h));
+      const ww = Math.max(24, Math.round(w * scale));
+      const wh = Math.max(24, Math.round(h * scale));
+      const wc = document.createElement("canvas");
+      wc.width = ww; wc.height = wh;
+      const wctx = wc.getContext("2d");
+      wctx.drawImage(img, 0, 0, ww, wh);
+      const data = wctx.getImageData(0, 0, ww, wh).data;
+
+      const n = ww * wh;
+      const minR = new Float32Array(n), maxR = new Float32Array(n);
+      const minG = new Float32Array(n), maxG = new Float32Array(n);
+      const minB = new Float32Array(n), maxB = new Float32Array(n);
+      const dist = new Float32Array(n);
+      for (let y = 0; y < wh; y++) {
+        for (let x = 0; x < ww; x++) {
+          const i = y * ww + x, p = i * 4;
+          minR[i] = maxR[i] = data[p];
+          minG[i] = maxG[i] = data[p + 1];
+          minB[i] = maxB[i] = data[p + 2];
+          dist[i] = (x === 0 || y === 0 || x === ww - 1 || y === wh - 1) ? 0 : 1e6;
+        }
+      }
+      for (let pass = 0; pass < 3; pass++) {
+        const fwd = pass % 2 === 0;
+        for (let y = fwd ? 1 : wh - 2; fwd ? y < wh - 1 : y >= 1; y += fwd ? 1 : -1) {
+          for (let x = fwd ? 1 : ww - 2; fwd ? x < ww - 1 : x >= 1; x += fwd ? 1 : -1) {
+            const idx = y * ww + x, p = idx * 4;
+            const nbs = fwd ? [idx - 1, idx - ww, idx - ww - 1] : [idx + 1, idx + ww, idx + ww + 1];
+            for (const nb of nbs) {
+              const nMinR = Math.min(minR[nb], data[p]), nMaxR = Math.max(maxR[nb], data[p]);
+              const nMinG = Math.min(minG[nb], data[p + 1]), nMaxG = Math.max(maxG[nb], data[p + 1]);
+              const nMinB = Math.min(minB[nb], data[p + 2]), nMaxB = Math.max(maxB[nb], data[p + 2]);
+              const bar = (nMaxR - nMinR) + (nMaxG - nMinG) + (nMaxB - nMinB);
+              if (bar < dist[idx]) {
+                dist[idx] = bar;
+                minR[idx] = nMinR; maxR[idx] = nMaxR;
+                minG[idx] = nMinG; maxG[idx] = nMaxG;
+                minB[idx] = nMinB; maxB[idx] = nMaxB;
+              }
+            }
+          }
+        }
+      }
+
+      let sumInt = 0, cntInt = 0;
+      for (let y = Math.floor(wh / 6); y < Math.floor((wh * 5) / 6); y++) {
+        for (let x = Math.floor(ww / 6); x < Math.floor((ww * 5) / 6); x++) {
+          sumInt += dist[y * ww + x]; cntInt++;
+        }
+      }
+      const meanInt = sumInt / Math.max(1, cntInt);
+      const low = Math.max(28, meanInt * 0.42);
+      const high = Math.max(low + 24, meanInt * 0.78);
+
+      const maskCanvas = document.createElement("canvas");
+      maskCanvas.width = ww; maskCanvas.height = wh;
+      const mctx = maskCanvas.getContext("2d");
+      const mImg = mctx.createImageData(ww, wh);
+      for (let i = 0; i < n; i++) {
+        const t = Math.max(0, Math.min(1, (dist[i] - low) / (high - low)));
+        const a = Math.round((t * t * (3 - 2 * t)) * 255);
+        mImg.data[i * 4 + 3] = a;
+      }
+      mctx.putImageData(mImg, 0, 0);
+
+      const out = document.createElement("canvas");
+      out.width = w; out.height = h;
+      const octx = out.getContext("2d");
+      octx.drawImage(img, 0, 0);
+      octx.globalCompositeOperation = "destination-in";
+      octx.drawImage(maskCanvas, 0, 0, w, h);
+      return out;
+    }
+
+    function resolveTargetDims(sw, sh, aspect) {
+      if (aspect === "1:1") return [1024, 1024];
+      if (aspect === "3:4") return [960, 1280];
+      if (aspect === "9:16") return [1080, 1920];
+      if (aspect === "16:9") return [1920, 1080];
+      const s = Math.min(1, 1440 / Math.max(sw, sh));
+      return [Math.round(sw * s), Math.round(sh * s)];
+    }
+
+    processBtn.onclick = async () => {
+      if (!queue.length) return;
+      progressBar.style.display = "block";
+      progressFill.style.width = "0%";
+      processBtn.disabled = true;
+
+      const op = operationSelect.value;
+      const aspect = aspectSelect.value;
+      const margin = Number(marginRange.value) / 100;
+      const contrast = Number(contrastRange.value);
+      const sat = Number(satRange.value);
+      const mime = formatSelect.value;
+
+      for (let i = 0; i < queue.length; i++) {
+        const item = queue[i];
+        item.status = "Working...";
+        renderQueue();
+
+        const img = await loadImage(item.origUrl);
+        const subject = op === "cutout" ? extractForegroundCanvas(img) : img;
+        const [outW, outH] = resolveTargetDims(img.naturalWidth, img.naturalHeight, aspect);
+        const canvas = document.createElement("canvas");
+        canvas.width = outW; canvas.height = outH;
+        const ctx = canvas.getContext("2d");
+
+        if (!(selectedBackdrop.transparent && op === "cutout")) {
+          const grad = ctx.createLinearGradient(0, 0, outW, outH);
+          grad.addColorStop(0, selectedBackdrop.c1);
+          grad.addColorStop(1, selectedBackdrop.c2);
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, outW, outH);
+        }
+
+        const availW = outW * (1 - margin * 2);
+        const availH = outH * (1 - margin * 2);
+        const sc = margin <= 0.005
+          ? Math.max(outW / subject.width, outH / subject.height)
+          : Math.min(availW / subject.width, availH / subject.height);
+        const dw = subject.width * sc, dh = subject.height * sc;
+        const dx = (outW - dw) / 2, dy = (outH - dh) / 2;
+
+        ctx.filter = `contrast(${contrast}%) saturate(${sat}%)`;
+        if (op === "cutout" && !selectedBackdrop.transparent) {
+          ctx.shadowColor = "rgba(0,0,0,0.32)";
+          ctx.shadowBlur = Math.max(outW, outH) * 0.025;
+          ctx.shadowOffsetY = Math.max(outW, outH) * 0.015;
+        }
+        ctx.drawImage(subject, dx, dy, dw, dh);
+
+        item.outBlob = await new Promise(res => canvas.toBlob(res, mime, 0.92));
+        item.outUrl = URL.createObjectURL(item.outBlob);
+        item.status = "Ready";
+        progressFill.style.width = `${Math.round(((i + 1) / queue.length) * 100)}%`;
+        renderQueue();
+        if (item.id === selectedId) renderCompare();
+      }
+      processBtn.disabled = false;
+      renderCompare();
+    };
+
+    downloadSingleBtn.onclick = () => {
+      const item = queue.find(i => i.id === selectedId);
+      if (!item || !item.outUrl) return;
+      const ext = formatSelect.value === "image/jpeg" ? "jpg" : "png";
+      const a = document.createElement("a");
+      a.href = item.outUrl;
+      a.download = `${prefixInput.value || "studio_batch"}_${item.name.replace(/\.[^.]+$/, "")}.${ext}`;
+      a.click();
+    };
+
+    // Pure-JS STORE ZIP builder (zero dependencies)
+    function crc32(buf) {
+      let c = -1;
+      for (let i = 0; i < buf.length; i++) {
+        c ^= buf[i];
+        for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+      }
+      return (c ^ -1) >>> 0;
+    }
+
+    downloadZipBtn.onclick = async () => {
+      const ready = queue.filter(i => i.outBlob);
+      if (!ready.length) return;
+      const ext = formatSelect.value === "image/jpeg" ? "jpg" : "png";
+      const prefix = (prefixInput.value || "studio_batch").replace(/[^a-zA-Z0-9_-]/g, "_");
+      const enc = new TextEncoder();
+      const parts = [];
+      const central = [];
+      let offset = 0;
+
+      for (let i = 0; i < ready.length; i++) {
+        const bytes = new Uint8Array(await ready[i].outBlob.arrayBuffer());
+        const nameBytes = enc.encode(`${prefix}_${String(i + 1).padStart(2, "0")}.${ext}`);
+        const crc = crc32(bytes);
+        const lh = new DataView(new ArrayBuffer(30 + nameBytes.length));
+        lh.setUint32(0, 0x04034b50, true);
+        lh.setUint16(4, 20, true);
+        lh.setUint32(14, crc, true);
+        lh.setUint32(18, bytes.length, true);
+        lh.setUint32(22, bytes.length, true);
+        lh.setUint16(26, nameBytes.length, true);
+        new Uint8Array(lh.buffer).set(nameBytes, 30);
+        parts.push(new Uint8Array(lh.buffer), bytes);
+
+        const ch = new DataView(new ArrayBuffer(46 + nameBytes.length));
+        ch.setUint32(0, 0x02014b50, true);
+        ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+        ch.setUint32(16, crc, true);
+        ch.setUint32(20, bytes.length, true);
+        ch.setUint32(24, bytes.length, true);
+        ch.setUint16(28, nameBytes.length, true);
+        ch.setUint32(42, offset, true);
+        new Uint8Array(ch.buffer).set(nameBytes, 46);
+        central.push(new Uint8Array(ch.buffer));
+        offset += 30 + nameBytes.length + bytes.length;
+      }
+
+      const centralSize = central.reduce((s, a) => s + a.length, 0);
+      const eocd = new DataView(new ArrayBuffer(22));
+      eocd.setUint32(0, 0x06054b50, true);
+      eocd.setUint16(8, ready.length, true);
+      eocd.setUint16(10, ready.length, true);
+      eocd.setUint32(12, centralSize, true);
+      eocd.setUint32(16, offset, true);
+
+      const zipBlob = new Blob([...parts, ...central, new Uint8Array(eocd.buffer)], { type: "application/zip" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(zipBlob);
+      a.download = `${prefix}.zip`;
+      a.click();
+    };
+  </script>
+</body>
+</html>
