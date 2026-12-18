@@ -1,0 +1,69 @@
+<resources>
+    <string name="app_name">Batch Studio</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">Studio</string>
+    <string name="nav_compare_export">Export</string>
+    <string name="nav_history">History</string>
+
+    <!-- AI Status Banner -->
+    <string name="ai_connected_title">Gemini AI Studio Active</string>
+    <string name="ai_connected_body">Powered by Firebase AI Logic — run Gemini background removal, studio scene synthesis, AI relight, magic expand, and smart product copy across your batch.</string>
+    <string name="ai_sample_badge">GEMINI AI</string>
+
+    <!-- Hero & Import -->
+    <string name="hero_title">Bulk AI Photo Studio</string>
+    <string name="hero_subtitle">Process unlimited photos in one pass — AI cutout, generative studio scenes, magic expand, relight, and e-commerce product copy.</string>
+    <string name="action_pick_photos">Pick Photos</string>
+    <string name="action_load_samples">Load 3 Samples</string>
+    <string name="action_add_more">Add Photos</string>
+    <string name="action_clear_batch">Clear All</string>
+
+    <!-- Operations & Controls -->
+    <string name="section_operation">Studio Mode</string>
+    <string name="section_backdrop">Studio Backdrop</string>
+    <string name="section_framing">Aspect &amp; Framing</string>
+    <string name="section_polish">Tone &amp; Clarity</string>
+    <string name="section_queue">Batch Queue</string>
+    <string name="label_custom_scene_prompt">AI Prompt / Scene Direction</string>
+    <string name="hint_custom_scene_prompt">e.g. Minimalist travertine pedestal with soft morning window shadows</string>
+    <string name="label_brightness">Brightness</string>
+    <string name="label_contrast">Contrast</string>
+    <string name="label_saturation">Vibrance</string>
+    <string name="label_margin">Subject Margin</string>
+    <string name="action_ai_director">AI Smart Preset</string>
+    <string name="action_generate_copy">Generate AI Copy</string>
+
+    <!-- Processing -->
+    <string name="action_process_batch">Process Batch</string>
+    <string name="action_cancel_batch">Cancel</string>
+    <string name="status_queued">Queued</string>
+    <string name="status_processing">Processing</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_exported">Exported</string>
+    <string name="status_error">Failed</string>
+
+    <!-- Compare & Export -->
+    <string name="compare_empty_title">No Processed Batch Yet</string>
+    <string name="compare_empty_body">Import photos or load the 3 sample products in the Studio tab, then tap Process Batch to inspect before &amp; after comparisons.</string>
+    <string name="label_before">BEFORE</string>
+    <string name="label_after">AFTER</string>
+    <string name="drag_to_compare">Drag divider to compare before &amp; after</string>
+    <string name="section_export_settings">Export Configuration</string>
+    <string name="label_file_prefix">Filename Prefix</string>
+    <string name="label_output_format">Format</string>
+    <string name="label_jpeg_quality">JPEG Quality</string>
+    <string name="action_save_gallery">Save All to Gallery</string>
+    <string name="action_share_batch">Share Batch</string>
+
+    <!-- History -->
+    <string name="history_empty_title">No Saved Batches</string>
+    <string name="history_empty_body">Completed and exported batches appear here so you can review output presets and re-share anytime.</string>
+    <string name="action_clear_history">Clear History</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_remove_item">Remove photo from batch</string>
+    <string name="cd_hero_studio">Photography studio backdrop showcase</string>
+    <string name="cd_photo_thumbnail">Batch photo thumbnail</string>
+    <string name="cd_compare_handle">Before and after comparison handle</string>
+</resources>

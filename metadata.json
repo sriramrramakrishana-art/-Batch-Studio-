@@ -1,0 +1,6 @@
+{
+  "name": "Batch Studio",
+  "description": "AI-powered batch photo studio for bulk background removal, studio backdrop replacement, lighting enhancement, and multi-photo export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
